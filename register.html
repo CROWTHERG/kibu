@@ -1,0 +1,16 @@
+<form id="registerForm" action="register.php" method="POST" enctype="multipart/form-data">
+  <input type="text" name="fullname" placeholder="Full Name *" required />
+  <input type="email" name="email" placeholder="Email Address *" required />
+  <input type="password" name="password" placeholder="Create Password *" required />
+  <input type="tel" name="phone" placeholder="Phone Number *" required />
+  <select name="level" required>
+    <option value="">Select Current Level *</option>
+    <option value="100">100 Level</option>
+    <option value="200">200 Level</option>
+    <option value="300">300 Level</option>
+    <option value="400">400 Level</option>
+  </select>
+  <label>Upload Passport Photo *</label>
+  <input type="file" name="passport" accept="image/*" required />
+  <button type="submit">Register</button>
+</form>

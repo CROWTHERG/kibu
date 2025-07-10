@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – KIBU</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <div class="logo-name">
+        <img src="assets/logo.jpg" alt="KIBU Logo" class="logo" />
+        <span class="site-name">Kingdom International Bible University</span>
+      </div>
+      <nav class="navbar">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="apply.html" class="btn btn-primary">Apply</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero contact-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you. Reach out today!</p>
+    </div>
+  </section>
+
+  <!-- Contact Information -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-info">
+        <div class="contact-card">
+          <h3>📞 Phone</h3>
+          <p>+234-701-234-5678</p>
+        </div>
+        <div class="contact-card">
+          <h3>📧 Email</h3>
+          <p>info@kibu.edu.ng</p>
+        </div>
+        <div class="contact-card">
+          <h3>📍 Address</h3>
+          <p>Kingdom International Bible University<br>123 Ministry Road, Lagos, Nigeria</p>
+        </div>
+        <div class="contact-card">
+          <h3>🕒 Office Hours</h3>
+          <p>Monday – Friday: 8:00 AM – 5:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="section light-bg">
+    <div class="container">
+      <h2 class="section-title">Send Us a Message</h2>
+      <form class="contact-form" id="contactForm" action="send-message.php" method="post">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="Enter your email" />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" required placeholder="Enter subject" />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Type your message"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+      <!-- Success Alert -->
+      <div id="successAlert" class="success-alert">🎉 Message sent successfully!</div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Location</h2>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!..." width="100%" height="350" frameborder="0" style="border:0;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/2347012345678" class="whatsapp-float" target="_blank">
+    <img src="assets/[CITYPNG.COM]Outline Whatsapp Wa Watsup Green Logo Icon Symbol Sign PNG - 800x800.png" alt="WhatsApp" />
+    <span class="whatsapp-text">Chat with us</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Kingdom International Bible University. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const form = this;
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+        method: "POST",
+        body: formData
+        })
+        .then(response => response.text())
+        .then(result => {
+        if (result.trim() === "success") {
+            document.getElementById("successAlert").textContent = "🎉 Message sent successfully!";
+            document.getElementById("successAlert").style.display = "block";
+            form.reset();
+        } else {
+            document.getElementById("successAlert").textContent = "❌ Error sending message. Try again.";
+            document.getElementById("successAlert").style.display = "block";
+        }
+        setTimeout(() => {
+            document.getElementById("successAlert").style.display = "none";
+        }, 4000);
+        })
+        .catch(() => {
+        document.getElementById("successAlert").textContent = "❌ Network error. Please try later.";
+        document.getElementById("successAlert").style.display = "block";
+        setTimeout(() => {
+            document.getElementById("successAlert").style.display = "none";
+        }, 4000);
+        });
+    });
+    </script>
+
+</body>
+</html>

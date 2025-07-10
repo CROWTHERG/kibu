@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply – KIBU</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <div class="logo-name">
+        <img src="assets/logo.jpg" alt="KIBU Logo" class="logo" />
+        <span class="site-name">Kingdom International Bible University</span>
+      </div>
+      <nav class="navbar">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="apply.html" class="btn btn-primary active">Apply</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero apply-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to KIBU Student Portal</h1>
+      <p>Start your academic journey or manage your student profile here.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section apply-landing">
+    <div class="container">
+      <h2 class="section-title">Choose an Option</h2>
+      <p class="intro-text">
+        Whether you're a prospective student or already admitted, we have the right portal for you. Select an option below to continue.
+      </p>
+
+      <div class="options-grid">
+        <!-- Apply as New Student -->
+        <div class="option-card">
+          <h3>🎓 Apply for Admission</h3>
+          <p>New here? Start your application to become a student of KIBU.</p>
+          <a href="admission-form.html" class="btn btn-primary">Apply Now</a>
+        </div>
+
+        <!-- Sign Up as Existing Student -->
+        <div class="option-card">
+          <h3>📝 Sign Up</h3>
+          <p>Already admitted but don’t have an account? Create one here.</p>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+
+        <!-- Login for Returning Students -->
+        <div class="option-card">
+          <h3>🔑 Login</h3>
+          <p>Returning student? Access your dashboard.</p>
+          <a href="login.html" class="btn btn-primary">Login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Kingdom International Bible University. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
