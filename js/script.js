@@ -1,19 +1,59 @@
+// Toggle hamburger menu
 function toggleMenu() {
   const navLinks = document.getElementById('navLinks');
   navLinks.classList.toggle('active');
+
+  // Close all dropdowns when hamburger closes
+  if (!navLinks.classList.contains('active')) {
+    closeAllDropdowns();
+  }
 }
 
-// Enable mobile dropdown toggle
+// Enable mobile dropdown toggle on arrow click
 document.querySelectorAll('.dropdown > a').forEach(link => {
-  link.addEventListener('click', function(e) {
+  link.addEventListener('click', function (e) {
     if (window.innerWidth <= 768) {
-      e.preventDefault();
-      this.parentElement.classList.toggle('active');
+      const arrow = this.querySelector('.arrow'); // Get arrow inside <a>
+      const clickX = e.clientX; // X position of click
+      const arrowRect = arrow.getBoundingClientRect();
+
+      // Check if click was on the arrow area
+      if (
+        clickX >= arrowRect.left &&
+        clickX <= arrowRect.right
+      ) {
+        e.preventDefault(); // Prevent navigation
+        this.parentElement.classList.toggle('active');
+      }
+      // Otherwise, let it navigate as normal
     }
   });
 });
 
-// About Slider Logic
+// Close all dropdowns
+function closeAllDropdowns() {
+  document.querySelectorAll('.dropdown').forEach(dropdown => {
+    dropdown.classList.remove('active');
+  });
+}
+
+// Close hamburger menu & dropdowns when clicking outside
+document.addEventListener('click', function (event) {
+  const navLinks = document.getElementById('navLinks');
+  const hamburger = document.querySelector('.hamburger');
+
+  if (
+    !navLinks.contains(event.target) &&
+    !hamburger.contains(event.target)
+  ) {
+    navLinks.classList.remove('active');
+    closeAllDropdowns();
+  }
+});
+
+// ==============================
+// About Slider Logic (unchanged)
+// ==============================
 let slideIndex = 0;
 const slides = document.querySelectorAll(".slide");
 
@@ -34,5 +74,5 @@ function prevSlide() {
   showSlide(slideIndex);
 }
 
-// Auto slide every seconds
+// Auto slide every 3 seconds
 setInterval(nextSlide, 3000);
