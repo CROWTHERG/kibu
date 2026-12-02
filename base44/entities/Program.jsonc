@@ -1,0 +1,55 @@
+{
+  "name": "Program",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "emoji": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "tuition": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "slug"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Course",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "units": {
+      "type": "number"
+    },
+    "program": {
+      "type": "string"
+    },
+    "semester": {
+      "type": "string",
+      "enum": [
+        "First",
+        "Second"
+      ],
+      "default": "First",
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    }
+  },
+  "required": [
+    "code",
+    "title",
+    "units",
+    "program"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

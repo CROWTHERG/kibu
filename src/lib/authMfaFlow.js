@@ -1,0 +1,100 @@
+import { base44 } from '@/api/base44Client';
+import { getAppParams } from '@/lib/app-params';
+
+const appId = () => getAppParams().appId;
+
+// The app's own MFA: sign-in challenge and enrollment, against the app's
+// /api/apps/<id>/auth/mfa routes. Credentials stay in memory, never in the URL or storage.
+
+const PKCE_KEY = () => `app-mfa-pkce:${appId()}`;
+
+export class MfaError extends Error {
+  constructor(message, status, retryAfter) {
+    super(message);
+    this.status = status;
+    this.retryAfter = retryAfter;
+  }
+  // The challenge is gone (expired or used up): sign in again.
+  get mustSignInAgain() {
+    return this.status === 401;
+  }
+}
+
+function authPath(suffix) {
+  if (!/^[a-f0-9]{24}$/i.test(appId())) throw new Error('Invalid app ID');
+  return `/api/apps/${appId()}/auth/${suffix}`;
+}
+
+async function request(suffix, { method = 'POST', body, token } = {}) {
+  const response = await fetch(authPath(suffix), {
+    method,
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = result.error?.message || result.detail || 'Something went wrong. Try again.';
+    throw new MfaError(message, response.status, Number(response.headers.get('Retry-After')) || null);
+  }
+  return result;
+}
+
+// The sign-in challenge credential is rotated when the server returns a replacement.
+export function mfaSession(challenge) {
+  let credential = challenge.mfa_session_token;
+  const call = async (suffix, body, method) => {
+    const result = await request(`mfa/${suffix}`, { method, body, token: credential });
+    if (result.mfa_management_token) credential = result.mfa_management_token;
+    if (result.access_token) base44.auth.setToken(result.access_token);
+    return result;
+  };
+  return {
+    // Sign-in with an enrolled method. method: 'totp' | 'sms'
+    verify: (code, method, rememberDevice) => call('verify', { code, method, remember_device: rememberDevice }),
+    sendSignInCode: () => call('resend'),
+    // Enrollment.
+    setupAuthenticator: () => call('totp/setup', {}),
+    confirmAuthenticator: (code, rememberDevice = false) => call('totp/verify', { code, remember_device: rememberDevice }),
+    sendPhoneCode: phoneNumber => call('sms/send-code', { phone_number: phoneNumber }),
+    confirmPhone: (code, rememberDevice = false) => call('sms/verify', { code, remember_device: rememberDevice }),
+  };
+}
+
+let resumed;
+
+// Picks up a second-factor challenge handed back to the login page.
+export function resumeMfa() {
+  // The code works once, so a second call (e.g. React StrictMode) reuses the first exchange.
+  resumed ||= (async () => {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('mfa_code');
+    if (!code) return null;
+    const verifier = sessionStorage.getItem(PKCE_KEY());
+    sessionStorage.removeItem(PKCE_KEY());
+    params.delete('mfa_code');
+    const rest = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${rest ? `?${rest}` : ''}`);
+    const result = await request('mfa/exchange', { body: { code, code_verifier: verifier } });
+    if (result.access_token) base44.auth.setToken(result.access_token);
+    return result;
+  })();
+  return resumed;
+}
+
+// The app's sign-in settings: auth_config holds mfa_policy and the enabled sign-in methods.
+export async function loadSignInOptions() {
+  const response = await fetch(`/api/apps/public/login-info/by-id/${appId()}`);
+  if (!response.ok) throw new Error('Unable to load sign-in options');
+  return response.json();
+}
+
+// After MFA: a popup sign-in hands the session to the window that opened it; otherwise go on.
+export function finishSignIn(accessToken, returnTo) {
+  if (new URLSearchParams(window.location.search).get('popup') === '1' && window.opener) {
+    window.opener.postMessage({ access_token: accessToken }, window.location.origin);
+    window.close();
+    return;
+  }
+  window.location.href = returnTo;
+}

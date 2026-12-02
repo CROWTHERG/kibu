@@ -1,0 +1,105 @@
+{
+  "name": "Student",
+  "type": "object",
+  "properties": {
+    "surname": {
+      "type": "string"
+    },
+    "firstname": {
+      "type": "string"
+    },
+    "middlename": {
+      "type": "string"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "Male",
+        "Female"
+      ],
+      "enumColors": [
+        "blue",
+        "pink"
+      ]
+    },
+    "dob": {
+      "type": "string",
+      "format": "date"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "program": {
+      "type": "string"
+    },
+    "matric_no": {
+      "type": "string"
+    },
+    "passport_uri": {
+      "type": "string"
+    },
+    "credential_uri": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended"
+      ],
+      "default": "active",
+      "enumColors": [
+        "green",
+        "red"
+      ]
+    },
+    "cgpa": {
+      "type": "number",
+      "default": 0
+    },
+    "session": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "surname",
+    "firstname",
+    "email",
+    "program"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
