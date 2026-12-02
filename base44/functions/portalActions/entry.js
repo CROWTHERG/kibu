@@ -177,7 +177,6 @@ async function initializePayment(base44, student, payload) {
       type: payload.type,
       status: "pending",
       method: "online",
-      ...(payload.application_id ? { application_id: payload.application_id } : {}),
     },
     { limit: 20 },
   );
@@ -200,7 +199,6 @@ async function initializePayment(base44, student, payload) {
       metadata: {
         student_id: student.id,
         payment_type: payload.type,
-        ...(payload.application_id ? { application_id: payload.application_id } : {}),
       },
     }),
   });
@@ -211,7 +209,6 @@ async function initializePayment(base44, student, payload) {
 
   await base44.entities.Payment.create({
     student_id: student.id,
-    ...(payload.application_id ? { application_id: payload.application_id } : {}),
     student_email: student.email,
     student_name: `${student.surname} ${student.firstname}`,
     type: payload.type,
@@ -270,7 +267,6 @@ async function submitAdmission(base44, email, payload) {
   const payment = await initializePayment(base44, student, {
     type: "application_fee",
     callback_url: callbackUrl,
-    application_id: application.id,
     program: payload.program,
   });
   await base44.entities.Application.update(application.id, {
@@ -281,8 +277,12 @@ async function submitAdmission(base44, email, payload) {
 }
 
 async function updateApplicationPayment(base44, payment, status) {
-  if (!payment.application_id) return;
-  await base44.entities.Application.update(payment.application_id, { payment_status: status });
+  if (!payment.reference) return;
+  const page = await base44.entities.Application.filter({ payment_reference: payment.reference }, { limit: 1 });
+  const application = page.items[0];
+  if (application) {
+    await base44.entities.Application.update(application.id, { payment_status: status });
+  }
 }
 
 async function verifyPayment(base44, email, reference) {

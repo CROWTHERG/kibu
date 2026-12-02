@@ -5,9 +5,6 @@
     "student_id": {
       "type": "string"
     },
-    "application_id": {
-      "type": "string"
-    },
     "student_email": {
       "type": "string"
     },
