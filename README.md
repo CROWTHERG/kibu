@@ -19,7 +19,7 @@ Contact and admission form submissions, student accounts, and CMS-managed conten
 
 The student portal's privileged mutations and Paystack payment initialization/verification run in app server code under `base44/functions/portalActions/entry.js`, where Base44 provides service-role authorization. Configure the `PAYSTACK_SECRET_KEY` app secret in Base44, then use Publish in the Base44 editor to ship the latest server code; no separate CLI function deployment is required. Keep the secret in Base44; do not expose it as a `VITE_` variable. See the [Base44 backend functions guide](https://docs.base44.com/developers/backend/resources/backend-functions/overview.md).
 
-Applicants must sign in or register and verify their email before submitting the admission form. The verified session is retained through Paystack checkout; after the application fee is confirmed, the applicant is sent to the student portal. Publish the latest Base44 app after changes to the admission/payment function or entity schemas.
+Applicants complete the admission form before creating or signing in to an account. New email/password accounts must verify their email with Base44 before payment; the authenticated email is used to link the application and payment history. The session is retained through Paystack checkout. Publish the latest Base44 app after changes to the admission/payment function or entity schemas.
 
 ## Build
 
