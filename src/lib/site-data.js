@@ -215,7 +215,7 @@ const content = {
     "Whether you’re a prospective student or already admitted, choose an option below to continue.",
   admission_form_hero_title: "Student Application",
   admission_form_hero_subtitle: "Start your academic journey at Kingdom International Bible University.",
-  application_fee: "₦5,000 – ₦20,000 depending on program",
+  application_fee: "₦5,000",
   contact_hero_title: "Contact Us",
   contact_hero_subtitle: "We’d love to hear from you. Reach out today!",
   contact_phone: CONTACT_PHONE,

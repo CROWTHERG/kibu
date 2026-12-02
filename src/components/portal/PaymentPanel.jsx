@@ -48,11 +48,6 @@ export default function PaymentPanel({
         if (!active) return;
         if (result.status === "paid") {
           setNotice("Paystack confirmed your payment. Your receipt is ready below.");
-          if (result.type === "application_fee") {
-            await router.invalidate();
-            window.location.assign("/portal");
-            return;
-          }
         } else if (result.status === "failed") {
           setError("Paystack reports this payment was not completed. You can start a new payment.");
         } else {
