@@ -251,7 +251,7 @@ async function submitAdmission(base44, email, payload) {
     });
   }
 
-  let application = applicationPage.items.find(
+  const application = applicationPage.items.find(
     (candidate) => candidate.payment_status === "pending" || candidate.payment_status === "failed",
   );
   const applicationFields = {
@@ -260,25 +260,26 @@ async function submitAdmission(base44, email, payload) {
     status: "submitted",
     payment_status: "pending",
   };
-  application = application
-    ? await base44.entities.Application.update(application.id, applicationFields)
-    : await base44.entities.Application.create(applicationFields);
+  if (application) {
+    await base44.entities.Application.update(application.id, applicationFields);
+  } else {
+    await base44.entities.Application.create(applicationFields);
+  }
 
   const payment = await initializePayment(base44, student, {
     type: "application_fee",
     callback_url: callbackUrl,
     program: payload.program,
   });
-  await base44.entities.Application.update(application.id, {
-    payment_reference: payment.reference,
-    payment_status: "pending",
-  });
   return payment;
 }
 
 async function updateApplicationPayment(base44, payment, status) {
-  if (!payment.reference) return;
-  const page = await base44.entities.Application.filter({ payment_reference: payment.reference }, { limit: 1 });
+  if (payment.type !== "application_fee") return;
+  const page = await base44.entities.Application.filter(
+    { email: payment.student_email, payment_status: "pending" },
+    { sort: "-created_date", limit: 1 },
+  );
   const application = page.items[0];
   if (application) {
     await base44.entities.Application.update(application.id, { payment_status: status });

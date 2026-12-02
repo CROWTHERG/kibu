@@ -69,9 +69,6 @@
         "paid",
         "failed"
       ]
-    },
-    "payment_reference": {
-      "type": "string"
     }
   },
   "required": [
