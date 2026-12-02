@@ -31,16 +31,18 @@ export const loadSiteData = createServerFn({ method: "GET" }).handler(async ({ c
   content.contact_email = CONTACT_EMAIL;
   content.hero_image = DEFAULT_SITE_DATA.content.hero_image;
   content.home_slides = DEFAULT_SITE_DATA.content.home_slides;
+  const staff = staffPage.items.length ? staffPage.items : DEFAULT_SITE_DATA.staff;
+  const affiliations = affPage.items.length ? affPage.items : DEFAULT_SITE_DATA.affiliations;
   return {
     content,
     programs: programsPage.items,
-    staff: staffPage.items.map((person) => ({
+    staff: staff.map((person) => ({
       ...person,
-      image_url: localStaffImages.get(person.name),
+      image_url: person.image_url || localStaffImages.get(person.name),
     })),
-    affiliations: affPage.items.map((affiliation) => ({
+    affiliations: affiliations.map((affiliation) => ({
       ...affiliation,
-      image_url: localAffiliationImages.get(affiliation.name),
+      image_url: affiliation.image_url || localAffiliationImages.get(affiliation.name),
     })),
   };
 });
